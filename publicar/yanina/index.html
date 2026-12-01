@@ -825,8 +825,9 @@ const CFG = window.ENTRETURNO || {};
    de Cloudflare, la compu) es el que fija config.js */
 const consultorioDe = (host) => (/^([a-z0-9-]{1,40})\.entreturno\.com\.ar$/.exec(host) || [])[1] || null;
 const SLUG = String(consultorioDe(location.hostname) || CFG.slug || location.hostname.split(".")[0] || "").toLowerCase();
-/* Si entró por una dirección que el consultorio ya no usa, cuál es la de ahora (solo entre direcciones de Entreturno) */
-const direccionNueva = (host, actual) => consultorioDe(host) && consultorioDe(host) !== actual && /^[a-z0-9-]{1,40}$/.test(actual || "") ? `https://${actual}.entreturno.com.ar` : null;
+/* La página se queda en la dirección por la que se entró, aunque sea una vieja del consultorio (yanina → Punto Almagro).
+   Hasta el 01/12/2026 mandaba a la dirección de ahora (puntoalmagro.entreturno.com.ar); ese día esa dirección pasó a otra
+   versión del sistema y esta quedó en yanina.entreturno.com.ar, así que ya no se manda a nadie a otro lado. */
 const almacen = (() => {
   try { localStorage.getItem("et-sesion"); return localStorage; }
   catch (e) { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; }
@@ -904,8 +905,6 @@ function armar(f) {
   });
   if (f.now) desfase = f.now - Date.now();
   document.title = S.site.name + " · " + (S.site.tagline || "Alquiler de boxes");
-  const nueva = direccionNueva(location.hostname, S.site.slug);      // el consultorio cambió de dirección: se sigue en la nueva
-  if (nueva) location.replace(nueva + location.pathname + location.search + location.hash);
   const letra = esc(String(S.site.letters || S.site.name || "").slice(0, 1));
   const icono = document.getElementById("favicon");
   if (icono) icono.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='#1C1917'/><text x='16' y='22.5' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='white'>${letra}</text></svg>`);

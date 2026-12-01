@@ -88,7 +88,6 @@ try {
   ver('en el título', await js('document.title'), 'Consultorio Lavanda · Alquiler de consultorios y gabinetes profesionales');
 
   ver('de qué consultorio es cada dirección', await js(`['yanina.entreturno.com.ar', 'entreturno-boxes.pages.dev', 'localhost', 'yanina.entreturno.com.ar.malo.com', 'a.b.entreturno.com.ar', 'entreturno.com.ar'].map(x => consultorioDe(x) || '-').join(' ')`), (v) => v === 'yanina - - - - -');
-  ver('a dónde sigue si cambió de dirección', await js(`[direccionNueva('yanina.entreturno.com.ar', 'puntoalmagro'), direccionNueva('puntoalmagro.entreturno.com.ar', 'puntoalmagro'), direccionNueva('yanina.otro.com', 'puntoalmagro'), direccionNueva('yanina.entreturno.com.ar', 'a.b/c'), direccionNueva('localhost', 'lavanda')].map(x => x || '-').join(' ')`), (v) => v === 'https://puntoalmagro.entreturno.com.ar - - - -');
 
   console.log('--- la profesional ---');
   await entrar(LUCIA);
@@ -176,10 +175,12 @@ try {
   await cdp('Page.navigate', { url: `http://otra.entreturno.com.ar:${puerto}/` });
   await hasta(`typeof fase !== "undefined" && fase === "error"`, 15000);
   ver('en una que no es de nadie, no entra', await js(`[SLUG, fase, document.body.innerText.replace(/\\s+/g, ' ').slice(0, 120)].join(' · ')`), 'otra · error');
+  // Desde el 01/12/2026 la página no manda a la dirección de ahora: se queda en la vieja (ver index.html, «La página se queda…»)
   await s.pg.query(`update public.consultorios set slugs_viejos = '{vieja}' where slug = 'lavanda'`);
   await cdp('Page.navigate', { url: `http://vieja.entreturno.com.ar:${puerto}/?x=1` });
-  for (let t = 0; t < 8000 && !pedidas.some((u) => u.startsWith('https://')); t += 200) await dormir(200);
-  ver('en la vieja, sigue en la nueva', pedidas.filter((u) => u.startsWith('https://')), (v) => v.length >= 1 && v[0] === 'https://lavanda.entreturno.com.ar/?x=1');
+  await hasta(`typeof fase !== "undefined" && fase === "lista"`, 15000); await dormir(1500);
+  ver('en la vieja, se queda', await js(`[location.host, location.search, SLUG, typeof direccionNueva, document.title].join(' ')`), `vieja.entreturno.com.ar:${puerto} ?x=1 vieja undefined Consultorio Lavanda`);
+  ver('y no pide otra dirección', pedidas.filter((u) => u.startsWith('https://')), (v) => v.length === 0);
 } catch (e) {
   fallas++;
   console.log('  [FALLA] la prueba se cortó:', e);

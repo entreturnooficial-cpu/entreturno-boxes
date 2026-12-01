@@ -11,9 +11,12 @@ import urllib.request
 from pathlib import Path
 
 LOCAL = Path(__file__).resolve().parent / 'yanina'
-# Los dos salen del mismo proyecto de Pages, «entreturno-boxes», que publica solo cada «push» a main (desde el 25/11/2026).
+# Salen del proyecto de Pages «entreturno-boxes», que publica solo cada «push» a main (desde el 25/11/2026).
 # El proyecto anterior, «yanina-entreturno» (subida a mano), quedó sin dominio, de respaldo: no se mira.
-SITIOS = ('https://puntoalmagro.entreturno.com.ar', 'https://yanina.entreturno.com.ar', 'https://entreturno-boxes.pages.dev')
+# Desde el 30/11/2026 puntoalmagro.entreturno.com.ar es la versión de Iván (Vercel): no se mira. Su dominio sigue anotado en
+# «entreturno-boxes» como «Inactive» y NO hay que quitarlo ni reactivarlo: al quitar un dominio de Pages, Cloudflare borra su
+# registro, y al reactivarlo lo vuelve a apuntar acá; en los dos casos se rompe la página de Iván.
+SITIOS = ('https://yanina.entreturno.com.ar', 'https://entreturno-boxes.pages.dev')
 
 
 def bajar(url):

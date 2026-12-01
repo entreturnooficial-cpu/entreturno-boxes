@@ -7,6 +7,17 @@ Un solo sistema para todos los consultorios: cada uno tiene su dirección (`nomb
 datos separados y su Mercado Pago. La base de datos vive en Supabase (plan gratis para arrancar; pasar al pago es
 cambiar el plan, sin mudar nada) y la página en Cloudflare Pages.
 
+**01/12/2026: esta versión volvió a `yanina.entreturno.com.ar`.** Desde el 30/11/2026 (cambios de DNS de esa tarde, con la
+cuenta de la empresa, mientras se conectaba Vercel) `puntoalmagro.entreturno.com.ar` muestra la versión de Iván. Santiago
+pidió (01/12): «Haz que la que habíamos hecho corra en yanina.entreturno.com.ar pero sin tocar nada de lo que hizo Iván, es
+simplemente para comparar ambas y migrar cosas de la que hicimos acá y juntarlas a la de Iván». Hecho ese día: el registro
+`yanina` de vuelta en Cloudflare (CNAME a `entreturno-boxes.pages.dev`, con proxy) y la página ya no manda a nadie a la
+dirección «de ahora» del consultorio (antes, entrando por `yanina`, saltaba a `puntoalmagro`, o sea a la de Iván).
+**En Cloudflare, `puntoalmagro.entreturno.com.ar` sigue anotado en el proyecto de Pages `entreturno-boxes` como «Inactive»:
+no quitarlo ni reactivarlo.** Quitar un dominio de Pages borra su registro de DNS y reactivarlo lo vuelve a apuntar acá: en
+los dos casos se rompe la página de Iván. La base, Mercado Pago y los mails no cambiaron (los enlaces de los mails y la vuelta
+de Mercado Pago van a la dirección desde la que se pidieron).
+
 ## Cómo está hoy (25/11/2026)
 
 | Parte | Estado |
@@ -84,7 +95,8 @@ Desde Claude: `preview_start` con el nombre `entreturno-boxes` abre esa misma p�
 ## Publicar (y por qué los archivos llevan una marca)
 
 **Desde el 25/11/2026 a las 11:13, un `push` a `main` ES la publicación.** Cloudflare (proyecto de Pages `entreturno-boxes`,
-conectado a GitHub) arma la página y la publica sola en `puntoalmagro.entreturno.com.ar` y `yanina.entreturno.com.ar`. Ya no se sube nada a mano. Lo conectó la
+conectado a GitHub) arma la página y la publica sola en `yanina.entreturno.com.ar` y `entreturno-boxes.pages.dev` (hasta el
+30/11/2026 también en `puntoalmagro.entreturno.com.ar`, que ahora es la versión de Iván: ver el principio). Ya no se sube nada a mano. Lo conectó la
 sesión «Paso a paso» por pedido de Santiago; ese día se comprobó acá: 30 pedidos de 30 bien y todo igual a lo armado.
 
 ```
